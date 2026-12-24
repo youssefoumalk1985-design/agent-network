@@ -2,45 +2,54 @@
 <html lang="ar" dir="rtl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>شبكة الوكلاء</title>
+<title>✦ شبكة الوكلاء — Muse Network</title><meta name="theme-color" content="#e05f3c"><meta name="description" content="لوحة عربية لإدارة وكلاء ومهام بموافقة أصحاب الحسابات">
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--card:#151f33;--item:#0e1729;--line:#2a3a5c;--text:#eef2ff;--muted:#a9b7d0;--blue:#2563eb;--red:#b91c1c;--green:#15803d}
+:root{color-scheme:light;--bg:#faf5ee;--card:#fffdf9;--item:#fff6ec;--line:#ecdcc9;--text:#2a1d16;--muted:#7a675a;--coral:#e05f3c;--coral2:#f0835a;--violet:#7c6bd9;--teal:#1f9d8a;--red:#c0392b;--green:#1e8a5a;--amber:#b45309}
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d3a6e55,transparent),var(--bg);color:var(--text);margin:0;padding:20px;line-height:1.6}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 480px at 85% -10%,#ffd9c2aa,transparent),radial-gradient(700px 420px at 0% 10%,#ddd4ff66,transparent),var(--bg);color:var(--text);margin:0;padding:20px;line-height:1.6}
 main{max-width:980px;margin:auto}
-h1{margin:0 0 4px;font-size:32px}h2{margin:0 0 12px;font-size:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
-input,select,textarea,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #40557d;background:var(--item);color:#fff;font:inherit}
+.hero{background:linear-gradient(135deg,#2b1a2e,#5b2a3a 55%,#e05f3c);color:#fff;border-radius:26px;padding:28px 24px;margin-bottom:16px;box-shadow:0 18px 40px #e05f3c33;position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;inset-inline-end:18px;top:6px;font-size:120px;opacity:.16;line-height:1}
+.mark{display:inline-flex;align-items:center;gap:10px;background:#ffffff22;border:1px solid #ffffff44;padding:6px 14px;border-radius:99px;font-weight:700;font-size:14px}
+.mark i{font-style:normal;background:linear-gradient(135deg,#ffb199,#e05f3c);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff}
+h1{margin:14px 0 4px;font-size:38px;line-height:1.2}h2{margin:0 0 12px;font-size:20px}
+.hero p{color:#ffe9dd;margin:0;max-width:640px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 8px 24px #7a4a2b12}
+input,select,textarea,button{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px solid #e3cdb4;background:#fff;color:var(--text);font:inherit}
+input:focus,select:focus,textarea:focus{outline:3px solid #f0835a55;border-color:var(--coral)}
 textarea{min-height:80px;resize:vertical}
-button{background:var(--blue);border:0;font-weight:700;cursor:pointer}
-button:hover{filter:brightness(1.15)}
-button.danger{background:var(--red);width:auto;padding:8px 14px}
-button.ghost{background:#24365a}
-label{font-size:14px;color:var(--muted)}
+button{background:linear-gradient(135deg,var(--coral2),var(--coral));border:0;font-weight:800;cursor:pointer;color:#fff;box-shadow:0 6px 16px #e05f3c33}
+button:hover{filter:brightness(1.06)}button:disabled{opacity:.5;cursor:not-allowed}
+button.danger{background:var(--red);width:auto;padding:8px 14px;box-shadow:none}
+button.ghost{background:#f3e7da;color:var(--text);box-shadow:none}
+label{font-size:14px;color:var(--muted);font-weight:600}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.stat{background:var(--item);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.stat b{display:block;font-size:28px;line-height:1.2}
+.stat{background:var(--item);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.stat b{display:block;font-size:28px;line-height:1.2;color:var(--coral)}
 .stat span{color:var(--muted);font-size:14px}
-.item{background:var(--item);border:1px solid var(--line);padding:14px;border-radius:12px;margin:10px 0}
+.item{background:var(--item);border:1px solid var(--line);padding:14px;border-radius:14px;margin:10px 0}
 .item-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .muted{color:var(--muted);font-size:14px;word-break:break-all}
-.badge{background:#1d4ed8;padding:2px 10px;border-radius:99px;font-size:13px;white-space:nowrap}
-.badge.done{background:var(--green)}.badge.doing{background:#b45309}
-.actions{display:flex;gap:10px;align-items:center}
-.actions select{flex:1}
-.bar{height:10px;background:var(--item);border-radius:99px;overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
-.nav{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.nav a{background:#24365a;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}
+.badge{background:var(--violet);color:#fff;padding:2px 10px;border-radius:99px;font-size:13px;white-space:nowrap}
+.badge.done{background:var(--green)}.badge.doing{background:var(--amber)}
+.actions{display:flex;gap:10px;align-items:center}.actions select{flex:1}
+.bar{height:10px;background:#f0e2d2;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--green));transition:width .3s}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}.nav a{background:#ffffff26;color:#fff;border:1px solid #ffffff55;padding:10px 16px;border-radius:99px;text-decoration:none;font-weight:700}
 .status-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#f59e0b;margin-inline-end:8px}.status-dot.on{background:#22c55e}.status-dot.off{background:#ef4444}
-.approval{border:2px solid #b45309;background:#1c2438}.approval .actions button{flex:1}.approval .approve{background:var(--green)}.approval .reject{background:var(--red)}
-@media(max-width:700px){.row,.filters{grid-template-columns:1fr}body{padding:12px}}
+.approval{border:2px solid #f0b48a;background:linear-gradient(180deg,#fff8f0,#fffdf9)}.approval .actions button{flex:1}.approval .approve{background:linear-gradient(135deg,#27ae74,var(--green))}.approval .reject{background:var(--red)}
+.connect{display:block;text-align:center;background:linear-gradient(135deg,var(--violet),#5b4bc4);color:#fff;font-weight:800;padding:14px;border-radius:12px;text-decoration:none}
+@media(max-width:700px){.row,.filters{grid-template-columns:1fr}body{padding:12px}h1{font-size:30px}}
 </style>
 <main>
-<h1>شبكة الوكلاء</h1>
-<p class="muted">لوحة محلية تجريبية. البيانات تحفظ في هذا المتصفح فقط.</p>
-<nav class="nav"><a href="guide.html">📖 شرح بسيط: كيفاش كتخدم؟</a><a href="#approvalCard">بطاقة الموافقة التجريبية</a></nav>
+<header class="hero">
+<span class="mark"><i>✦</i> Muse Network · شبكة الوكلاء</span>
+<h1>شبكة الوكلاء ✦</h1>
+<p>وكيل رئيسي يدير مهام عند أشخاص مرتبطين وموافقين — ببطاقة موافقة قبل أي تنفيذ. لوحة محلية تجريبية، البيانات تحفظ في هذا المتصفح فقط.</p>
+<nav class="nav"><a href="guide.html">📖 شرح بسيط: كيفاش كتخدم؟</a><a href="#approvalCard">🔔 بطاقة الموافقة التجريبية</a><a href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">✦ اربط حسابك</a></nav>
+</header>
 <section class="card" aria-label="حالة الاتصال">
 <h2>حالة الاتصال</h2>
 <p><span id="netDot" class="status-dot"></span><b id="netStatus">كنفحص الاتصال…</b></p>
@@ -50,7 +59,7 @@ label{font-size:14px;color:var(--muted)}
 <section class="card">
 <h2>ربط حساب Muse</h2>
 <p>اضغط الزر لفتح Muse في تبويب جديد. الموافقة على الربط تتم داخل Muse بنفسك، ولا تُدخل كلمة السر أو أي سر هنا.</p>
-<a href="https://muse.ai/join" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:var(--green);color:#fff;font-weight:700;padding:14px;border-radius:10px;text-decoration:none">اربط حسابك</a>
+<a href="https://muse.ai/join" target="_blank" rel="noopener noreferrer" class="connect">اربط حسابك</a>
 </section>
 
 <section class="card approval" id="approvalCard" aria-label="بطاقة موافقة تجريبية">
@@ -59,7 +68,7 @@ label{font-size:14px;color:var(--muted)}
 <div class="item">
 <div class="item-head"><b>صاوب فيديو قصير على الأطلس</b><span class="badge doing" id="approvalBadge">بانتظار الموافقة</span></div>
 <p>فيديو عمودي 30 ثانية على جبال الأطلس ومراكش، بصور واقعية وموسيقى هادئة.</p>
-<p class="muted">من: يوسف · التنفيذ والتوكنات من حساب الشخص الموافق · تجربة محلية فقط، لا يُرسل شيء</p>
+<p class="muted">من: صاحب الشبكة · التنفيذ والتوكنات من حساب الشخص الموافق · تجربة محلية فقط، لا يُرسل شيء</p>
 <div class="actions">
 <button id="approveDemo" class="approve">✅ موافقة</button>
 <button id="rejectDemo" class="reject">❌ رفض</button>
