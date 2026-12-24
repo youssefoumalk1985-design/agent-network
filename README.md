@@ -4,9 +4,9 @@
 
 ## 🔗 الروابط
 
-- **الأداة مباشرة:** https://youssefoumalk1985-design.github.io/agent-network/
-- **شرح بسيط:** https://youssefoumalk1985-design.github.io/agent-network/guide.html
-- **الكود:** https://github.com/youssefoumalk1985-design/agent-network
+- **الأداة مباشرة:** من رابط الموقع في قسم About في الريبو (GitHub Pages)
+- **شرح بسيط:** صفحة `guide.html` داخل الأداة
+- **الكود:** هذا الريبو
 
 ## ✨ المميزات
 
@@ -44,4 +44,4 @@
 
 ## ▶️ التشغيل
 
-افتح رابط الأداة أعلاه، أو افتح `index.html` محليا في المتصفح.
+افتح رابط الأداة من قسم About، أو افتح `index.html` محليا في المتصفح.
