@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شبكة الوكلاء</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--card:#151f33;--item:#0e1729;--line:#2a3a5c;--text:#eef2ff;--muted:#a9b7d0;--blue:#2563eb;--red:#b91c1c;--green:#15803d}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d3a6e55,transparent),var(--bg);color:var(--text);margin:0;padding:20px;line-height:1.6}
+main{max-width:980px;margin:auto}
+h1{margin:0 0 4px;font-size:32px}h2{margin:0 0 12px;font-size:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+input,select,textarea,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #40557d;background:var(--item);color:#fff;font:inherit}
+textarea{min-height:80px;resize:vertical}
+button{background:var(--blue);border:0;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.15)}
+button.danger{background:var(--red);width:auto;padding:8px 14px}
+button.ghost{background:#24365a}
+label{font-size:14px;color:var(--muted)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--item);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:28px;line-height:1.2}
+.stat span{color:var(--muted);font-size:14px}
+.item{background:var(--item);border:1px solid var(--line);padding:14px;border-radius:12px;margin:10px 0}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:14px;word-break:break-all}
+.badge{background:#1d4ed8;padding:2px 10px;border-radius:99px;font-size:13px;white-space:nowrap}
+.badge.done{background:var(--green)}.badge.doing{background:#b45309}
+.actions{display:flex;gap:10px;align-items:center}
+.actions select{flex:1}
+.bar{height:10px;background:var(--item);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.nav a{background:#24365a;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}
+.status-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#f59e0b;margin-inline-end:8px}.status-dot.on{background:#22c55e}.status-dot.off{background:#ef4444}
+.approval{border:2px solid #b45309;background:#1c2438}.approval .actions button{flex:1}.approval .approve{background:var(--green)}.approval .reject{background:var(--red)}
+@media(max-width:700px){.row,.filters{grid-template-columns:1fr}body{padding:12px}}
+</style>
+<main>
+<h1>شبكة الوكلاء</h1>
+<p class="muted">لوحة محلية تجريبية. البيانات تحفظ في هذا المتصفح فقط.</p>
+<nav class="nav"><a href="guide.html">📖 شرح بسيط: كيفاش كتخدم؟</a><a href="#approvalCard">بطاقة الموافقة التجريبية</a></nav>
+<section class="card" aria-label="حالة الاتصال">
+<h2>حالة الاتصال</h2>
+<p><span id="netDot" class="status-dot"></span><b id="netStatus">كنفحص الاتصال…</b></p>
+<p class="muted">هذه حالة إنترنت هذا الجهاز فقط. اللوحة المحلية لا تعرف هل حساب Muse مربوط فعلا، ولا ترسل أي مهمة حقيقية.</p>
+<button id="checkNet" class="ghost">عاود فحص الاتصال</button>
+</section>
+<section class="card">
+<h2>ربط حساب Muse</h2>
+<p>اضغط الزر لفتح Muse في تبويب جديد. الموافقة على الربط تتم داخل Muse بنفسك، ولا تُدخل كلمة السر أو أي سر هنا.</p>
+<a href="https://muse.ai/join" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:var(--green);color:#fff;font-weight:700;padding:14px;border-radius:10px;text-decoration:none">اربط حسابك</a>
+</section>
+
+<section class="card approval" id="approvalCard" aria-label="بطاقة موافقة تجريبية">
+<h2>🔔 بطاقة موافقة — تجريبية</h2>
+<p class="muted">هكذا ستصل المهمة للشخص المرتبط: يراها أولا، ثم يوافق أو يرفض قبل أي تنفيذ.</p>
+<div class="item">
+<div class="item-head"><b>صاوب فيديو قصير على الأطلس</b><span class="badge doing" id="approvalBadge">بانتظار الموافقة</span></div>
+<p>فيديو عمودي 30 ثانية على جبال الأطلس ومراكش، بصور واقعية وموسيقى هادئة.</p>
+<p class="muted">من: يوسف · التنفيذ والتوكنات من حساب الشخص الموافق · تجربة محلية فقط، لا يُرسل شيء</p>
+<div class="actions">
+<button id="approveDemo" class="approve">✅ موافقة</button>
+<button id="rejectDemo" class="reject">❌ رفض</button>
+</div>
+<p id="approvalResult" role="status"></p>
+<button id="resetDemo" class="ghost">إعادة التجربة</button>
+</div>
+</section>
+
+<section class="card" aria-label="إحصائيات">
+<h2>الإحصائيات</h2>
+<div class="stats" id="stats"></div>
+<div class="bar" aria-hidden="true"><i id="progress" style="width:0%"></i></div>
+<p class="muted" id="progressText"></p>
+</section>
+
+<div class="row">
+<section class="card">
+<h2>إضافة وكيل</h2>
+<label for="agentName">اسم الوكيل</label>
+<input id="agentName" placeholder="مثال: وكيل الفيديو">
+<button id="addAgent">إضافة وتوليد توكن محلي</button>
+<div id="agents"></div>
+</section>
+
+<section class="card">
+<h2>مهمة فيديو جديدة</h2>
+<label for="taskTitle">عنوان المهمة</label>
+<input id="taskTitle" placeholder="مثال: فيديو عن مراكش">
+<label for="taskDesc">وصف الفيديو</label>
+<textarea id="taskDesc" placeholder="اكتب تفاصيل المهمة"></textarea>
+<label for="taskAgent">الوكيل المسؤول</label>
+<select id="taskAgent"></select>
+<button id="addTask">إنشاء المهمة</button>
+</section>
+</div>
+
+<section class="card">
+<h2>المهام</h2>
+<div class="filters">
+<div><label for="search">بحث</label><input id="search" placeholder="ابحث بالعنوان أو الوصف أو الوكيل"></div>
+<div><label for="filterStatus">الحالة</label><select id="filterStatus"><option value="">كل الحالات</option><option>جديدة</option><option>قيد التنفيذ</option><option>منجزة</option></select></div>
+<div><label for="filterAgent">الوكيل</label><select id="filterAgent"><option value="">كل الوكلاء</option></select></div>
+</div>
+<div id="tasks"></div>
+</section>
+
+<section class="card">
+<h2>نسخة احتياطية محلية</h2>
+<p class="muted">صدّر بياناتك في ملف JSON، أو استورد ملفا سبق تصديره من هنا. الاستيراد يستبدل البيانات الحالية.</p>
+<div class="row">
+<button id="exportBtn" class="ghost">تصدير JSON</button>
+<div>
+<label for="importFile">استيراد JSON</label>
+<input id="importFile" type="file" accept="application/json,.json">
+</div>
+</div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2);
+const STATUSES=['جديدة','قيد التنفيذ','منجزة'];
+
+function load(key){
+  try{const v=JSON.parse(localStorage[key]||'[]');return Array.isArray(v)?v:[]}catch{return[]}
+}
+let agents=load('agents'),tasks=load('tasks');
+// ترحيل بيانات النسخة الأولى: إضافة معرّفات ثابتة
+agents.forEach(a=>a.id??=uid());
+tasks.forEach(t=>t.id??=uid());
+
+const save=()=>{localStorage.agents=JSON.stringify(agents);localStorage.tasks=JSON.stringify(tasks)};
+
+function renderStats(){
+  const done=tasks.filter(t=>t.status==='منجزة').length;
+  const doing=tasks.filter(t=>t.status==='قيد التنفيذ').length;
+  const fresh=tasks.filter(t=>t.status==='جديدة').length;
+  const pct=tasks.length?Math.round(done/tasks.length*100):0;
+  $('stats').innerHTML=[
+    [agents.length,'وكيل'],[tasks.length,'مهمة'],[fresh,'جديدة'],[doing,'قيد التنفيذ'],[done,'منجزة'],[pct+'٪','نسبة الإنجاز']
+  ].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  $('progress').style.width=pct+'%';
+  $('progressText').textContent=tasks.length?`أنجزت ${done} من ${tasks.length} مهمة`:'لا مهام بعد';
+}
+
+function render(){
+  renderStats();
+  $('agents').innerHTML=agents.map(a=>`
+    <div class="item">
+      <div class="item-head"><b>${esc(a.name)}</b><span class="badge">${esc(a.status||'جاهز')}</span></div>
+      <div class="muted">${esc(a.token)}</div>
+      <button class="danger" data-del-agent="${esc(a.id)}">حذف الوكيل</button>
+    </div>`).join('')||'<p class="muted">لا وكلاء بعد</p>';
+
+  const agentOptions=agents.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');
+  $('taskAgent').innerHTML=agentOptions||'<option value="">أضف وكيلا أولا</option>';
+  const currentFilter=$('filterAgent').value;
+  $('filterAgent').innerHTML='<option value="">كل الوكلاء</option>'+agents.map(a=>`<option value="${esc(a.name)}">${esc(a.name)}</option>`).join('');
+  $('filterAgent').value=[...$('filterAgent').options].some(o=>o.value===currentFilter)?currentFilter:'';
+
+  const q=$('search').value.trim().toLowerCase();
+  const fs=$('filterStatus').value, fa=$('filterAgent').value;
+  const shown=tasks.filter(t=>
+    (!fs||t.status===fs)&&(!fa||t.agent===fa)&&
+    (!q||[t.title,t.desc,t.agent].join(' ').toLowerCase().includes(q))
+  );
+  $('tasks').innerHTML=shown.map(t=>`
+    <div class="item">
+      <div class="item-head"><b>${esc(t.title)}</b>
+      <span class="badge ${t.status==='منجزة'?'done':t.status==='قيد التنفيذ'?'doing':''}">${esc(t.status)}</span></div>
+      <div>${esc(t.desc)}</div>
+      <div class="muted">الوكيل: ${esc(t.agent)}</div>
+      <div class="actions">
+        <select data-status="${esc(t.id)}" aria-label="حالة المهمة">
+          ${STATUSES.map(s=>`<option ${t.status===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+        <button class="danger" data-del-task="${esc(t.id)}">حذف</button>
+      </div>
+    </div>`).join('')||`<p class="muted">${tasks.length?'لا نتائج مطابقة للبحث أو الفلترة':'لا مهام بعد'}</p>`;
+}
+
+$('addAgent').onclick=()=>{
+  const n=$('agentName').value.trim();
+  if(!n)return alert('اكتب اسم الوكيل');
+  agents.push({id:uid(),name:n,status:'جاهز',token:'local-'+uid()});
+  $('agentName').value='';save();render();
+};
+
+$('addTask').onclick=()=>{
+  const agent=agents.find(a=>a.id===$('taskAgent').value);
+  if(!agent)return alert('أضف وكيلا أولا');
+  const t=$('taskTitle').value.trim();
+  if(!t)return alert('اكتب عنوان المهمة');
+  tasks.unshift({id:uid(),title:t,desc:$('taskDesc').value.trim(),agent:agent.name,status:'جديدة'});
+  $('taskTitle').value=$('taskDesc').value='';save();render();
+};
+
+['search','filterStatus','filterAgent'].forEach(id=>$(id).addEventListener('input',render));
+
+document.addEventListener('change',e=>{
+  const id=e.target.dataset?.status;
+  if(!id)return;
+  const t=tasks.find(x=>x.id===id);
+  if(t){t.status=e.target.value;save();render()}
+});
+
+document.addEventListener('click',e=>{
+  const da=e.target.dataset?.delAgent, dt=e.target.dataset?.delTask;
+  if(da){
+    const a=agents.find(x=>x.id===da);
+    if(a&&confirm(`حذف الوكيل «${a.name}»؟ مهامه ستبقى مسجلة باسمه.`)){
+      agents=agents.filter(x=>x.id!==da);save();render();
+    }
+  }
+  if(dt){
+    const t=tasks.find(x=>x.id===dt);
+    if(t&&confirm(`حذف المهمة «${t.title}»؟`)){
+      tasks=tasks.filter(x=>x.id!==dt);save();render();
+    }
+  }
+});
+
+$('exportBtn').onclick=()=>{
+  const blob=new Blob([JSON.stringify({app:'agent-network',version:2,exportedAt:new Date().toISOString(),agents,tasks},null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='agent-network-backup.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+$('importFile').addEventListener('change',async e=>{
+  const file=e.target.files[0];
+  e.target.value='';
+  if(!file)return;
+  try{
+    const data=JSON.parse(await file.text());
+    if(!Array.isArray(data.agents)||!Array.isArray(data.tasks))throw new Error('bad format');
+    if(!confirm('الاستيراد سيستبدل الوكلاء والمهام الحالية. متابعة؟'))return;
+    agents=data.agents.filter(a=>a&&typeof a.name==='string').map(a=>({id:a.id||uid(),name:a.name,status:a.status||'جاهز',token:a.token||'local-'+uid()}));
+    tasks=data.tasks.filter(t=>t&&typeof t.title==='string').map(t=>({id:t.id||uid(),title:t.title,desc:t.desc||'',agent:t.agent||'—',status:STATUSES.includes(t.status)?t.status:'جديدة'}));
+    save();render();
+    alert('تم الاستيراد بنجاح');
+  }catch{
+    alert('الملف غير صالح. اختر ملف JSON صدّرته من هذه اللوحة.');
+  }
+});
+
+function renderNet(){
+  const on=navigator.onLine;
+  $('netDot').className='status-dot '+(on?'on':'off');
+  $('netStatus').textContent=on?'الإنترنت خدام في هذا الجهاز':'ما كاينش إنترنت في هذا الجهاز';
+}
+$('checkNet').onclick=renderNet;
+addEventListener('online',renderNet);
+addEventListener('offline',renderNet);
+renderNet();
+
+function renderApproval(){
+  const s=localStorage.approvalDemo||'pending';
+  const map={
+    pending:['بانتظار الموافقة',''],
+    approved:['تمت الموافقة ✅','وافق الشخص. في النسخة الحقيقية يبدأ Muse ديالو التنفيذ ويرجع النتيجة هنا.'],
+    rejected:['تم الرفض ❌','رفض الشخص. لا تنفيذ ولا استهلاك توكنات.']
+  };
+  $('approvalBadge').textContent=map[s][0];
+  $('approvalResult').textContent=map[s][1];
+  $('approveDemo').disabled=$('rejectDemo').disabled=s!=='pending';
+}
+$('approveDemo').onclick=()=>{localStorage.approvalDemo='approved';renderApproval()};
+$('rejectDemo').onclick=()=>{localStorage.approvalDemo='rejected';renderApproval()};
+$('resetDemo').onclick=()=>{localStorage.approvalDemo='pending';renderApproval()};
+renderApproval();
+
+save();render();
+</script>
+</html>
